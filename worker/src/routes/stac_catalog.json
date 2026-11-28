@@ -612,12 +612,12 @@
       "href": "./world-topo-american-ams",
       "title": "Army Map Service Topographic Maps 250k",
       "geoparquet": "https://github.com/ramSeraph/american_world_topo_maps/releases/download/ams-georef/AMS_250k.stac.parquet",
-      "geoparquet_sha256": "97d3f0755ce4835fe105f15f5f7b0c7789f1a862563536ec629dfea3d7dd386e",
+      "geoparquet_sha256": "463e2b4db7e312c24da27335f9e6e1b03ae0c7b1ad785c9327113e3a24818eb6",
       "collection": {
         "type": "Collection",
         "id": "world-topo-american-ams",
         "stac_version": "1.1.0",
-        "description": "Georeferenced Army Map Service 1:250,000 maps from multiple regional series. Each item links to its GeoTIFF and the library scan used to create it. Footprints follow the valid pixels, including holes for displaced panels. Insets and multipart sheets have individual items.",
+        "description": "Georeferenced Army Map Service 1:250,000 maps by series and sheet. Each item links to its GeoTIFF and source scan. Independently positioned insets and multipart maps have individual items.",
         "links": [
           {
             "rel": "derived_from",
@@ -625,7 +625,7 @@
             "title": "Source"
           }
         ],
-        "iomaps:datetime_description": "Completion time of the November 2026 GeoTIFF uploads. Individual map years and editions are recorded in item source properties when known.",
+        "iomaps:datetime_description": "Completion of the November 2026 GeoTIFF uploads. Individual map years and editions are recorded in item source properties when known.",
         "item_count": 3727,
         "title": "Army Map Service Topographic Maps 250k",
         "extent": {
