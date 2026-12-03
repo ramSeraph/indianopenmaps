@@ -612,7 +612,7 @@
       "href": "./world-topo-american-ams",
       "title": "Army Map Service Topographic Maps 250k",
       "geoparquet": "https://github.com/ramSeraph/american_world_topo_maps/releases/download/ams-georef/AMS_250k.stac.parquet",
-      "geoparquet_sha256": "463e2b4db7e312c24da27335f9e6e1b03ae0c7b1ad785c9327113e3a24818eb6",
+      "geoparquet_sha256": "7adfaba2b265266b17a1efd2eb49d2ec36909cde64dfef10cfaa77e5001eb1d7",
       "collection": {
         "type": "Collection",
         "id": "world-topo-american-ams",
@@ -626,7 +626,7 @@
           }
         ],
         "iomaps:datetime_description": "Completion of the November 2026 GeoTIFF uploads. Individual map years and editions are recorded in item source properties when known.",
-        "item_count": 3727,
+        "item_count": 3731,
         "title": "Army Map Service Topographic Maps 250k",
         "extent": {
           "spatial": {
