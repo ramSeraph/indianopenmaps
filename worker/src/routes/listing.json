@@ -10,6 +10,17 @@
     "name": "SOI Open Series Maps",
     "url": "https://github.com/ramSeraph/india_topo_maps/releases/download/50k-osm-pmtiles/SOI-OSM-50k.mosaic.json"
   },
+  "/soi/25k/nhp/": {
+    "handlertype": "mosaic",
+    "type": "raster",
+    "category": [
+      "raster",
+      "soi",
+      "25k"
+    ],
+    "name": "SOI Flood Risk Area Maps",
+    "url": "https://github.com/ramSeraph/india_topo_maps/releases/download/25k-nhp-pmtiles/SOI-NHP-25k.mosaic.json"
+  },
   "/soi/5k/cmpdi/": {
     "handlertype": "mosaic",
     "type": "raster",
@@ -22,16 +33,45 @@
     "url": "https://github.com/ramSeraph/india_topo_maps/releases/download/5k-cmpdi-pmtiles/CMPDI-5k-masked.mosaic.json",
     "description": "Georeferenced sheets clipped to 12 coalfield boundaries. The mosaic contains 1,430 sheets at zooms 0–18."
   },
-  "/soi/25k/nhp/": {
-    "handlertype": "mosaic",
+  "/czmp/25k/ncscm/": {
+    "handlertype": "pmtiles",
     "type": "raster",
     "category": [
       "raster",
-      "soi",
-      "25k"
+      "ncscm",
+      "25k",
+      "czmp"
     ],
-    "name": "SOI Flood Risk Area Maps",
-    "url": "https://github.com/ramSeraph/india_topo_maps/releases/download/25k-nhp-pmtiles/SOI-NHP-25k.mosaic.json"
+    "name": "India CZMP 1:25,000",
+    "url": "https://github.com/ramSeraph/india_topo_maps/releases/download/25k-czmp-pmtiles/CZMP-25k.pmtiles",
+    "license": "License not specified in the published source metadata. Consult the original map provider for reuse terms."
+  },
+  "/czmp/goa/2019/4k/ncess/": {
+    "handlertype": "pmtiles",
+    "type": "raster",
+    "category": [
+      "raster",
+      "ncess",
+      "4k",
+      "czmp",
+      "goa"
+    ],
+    "name": "CZMP 2019 Goa 4k",
+    "url": "https://github.com/ramSeraph/india_topo_maps/releases/download/4k-goa-2019-czmp-pmtiles/CZMP-2019-Goa-4k.pmtiles",
+    "license": "unknown"
+  },
+  "/soi/253k/indian-atlas/": {
+    "handlertype": "mosaic",
+    "category": [
+      "raster",
+      "soi",
+      "253k"
+    ],
+    "name": "Indian Atlas (1827\u20131906, 1:253k) \u2014 East India Company / Survey of India",
+    "url": "https://github.com/ramSeraph/india_topo_maps/releases/download/253k-indian-atlas-pmtiles/Indian_Atlas_253k.mosaic.json",
+    "license": "Scans from the Library of Congress, Gotha, the University of Vienna and <a href=\"https://doi.org/10.5281/zenodo.19431985\">John Brown\u2019s Zenodo collection</a>. The Zenodo scans are licensed under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. See the <a href=\"https://github.com/ramSeraph/india_topo_maps/releases/download/253k-indian-atlas-orig/253k-indian-atlas-orig-manifest.csv\">manifest</a> for individual sources.",
+    "type": "raster",
+    "description": "The East India Company commissioned the Indian Atlas, and the Survey of India continued the series. Sheets were published from 1827 to 1906 at four miles to the inch (1:253,440). The mosaic combines 261 editions across 121 sheet IDs. Seven full sheets and one NE quarter sheet fill gaps beneath the 253 primary editions."
   },
   "/dem/terrain-rgb/cartodem-v3r1/bhuvan/": {
     "handlertype": "mosaic",
@@ -1973,20 +2013,6 @@
     "url": "https://github.com/ramSeraph/indian_admin_boundaries/releases/download/coastal/NCSCM_CRZ_Regulation_Lines.pmtiles",
     "source": "National Centre for Sustainable Coastal Management - https://czmp.ncscm.res.in/",
     "notes": "Missing Goa data"
-  },
-  "/czmp/goa/2019/4k/ncess/": {
-    "handlertype": "pmtiles",
-    "type": "raster",
-    "category": [
-      "raster",
-      "ncess",
-      "4k",
-      "czmp",
-      "goa"
-    ],
-    "name": "CZMP 2019 Goa 4k",
-    "url": "https://github.com/ramSeraph/india_topo_maps/releases/download/4k-goa-2019-czmp-pmtiles/CZMP-2019-Goa-4k.pmtiles",
-    "license": "unknown"
   },
   "/not-so-open/coastal/goa/regulation/ncscm/": {
     "handlertype": "pmtiles",
@@ -7491,31 +7517,5 @@
     "partitioned_parquet": true,
     "notes": "PARTIAL DOWNLOAD: This snapshot contains 6,261,183 of the 16,294,918 records originally reported by the source (38.4%). It is an incomplete download of CGCOG_DATABASE:villagedetails_partitioned and must not be treated as complete statewide cadastral coverage. The last successful records were saved on 5 November 2026; the run was stopped after persistent source-server failures.\n\nThe original GeoJSONL archive preserves all 6,261,183 downloaded records byte-for-byte. The map and GeoParquet are prepared from 6,261,076 records after excluding 107 records with empty or null geometry; the cleaning step applied no coordinate repairs. Source feature IDs are available as the id property in both derived formats. The projected geometry properties geom_3857 and geom_32644 are retained as geom_renamed_0 and geom_renamed_1 in GeoParquet and omitted from map tile attributes. Map tiles simplify geometry and reduce feature density where needed; use GeoParquet or the original archive for data analysis.\n\nThe <a href=\"https://github.com/ramSeraph/indian_cadastrals/releases/download/chhattisgarh/CGGIS_Chhattisgarh_Cadastrals_Partial_20261105.geojsonl.state\">download checkpoint (.state)</a> is provided separately. It corresponds to the unmodified GeoJSONL inside the archive and records offset 6,261,183 and output_bytes 17,845,015,664.",
     "promoteid": "id"
-  },
-  "/soi/253k/indian-atlas/": {
-    "handlertype": "mosaic",
-    "category": [
-      "raster",
-      "soi",
-      "253k"
-    ],
-    "name": "Indian Atlas (1827\u20131906, 1:253k) \u2014 East India Company / Survey of India",
-    "url": "https://github.com/ramSeraph/india_topo_maps/releases/download/253k-indian-atlas-pmtiles/Indian_Atlas_253k.mosaic.json",
-    "license": "Scans from the Library of Congress, Gotha, the University of Vienna and <a href=\"https://doi.org/10.5281/zenodo.19431985\">John Brown\u2019s Zenodo collection</a>. The Zenodo scans are licensed under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. See the <a href=\"https://github.com/ramSeraph/india_topo_maps/releases/download/253k-indian-atlas-orig/253k-indian-atlas-orig-manifest.csv\">manifest</a> for individual sources.",
-    "type": "raster",
-    "description": "The East India Company commissioned the Indian Atlas, and the Survey of India continued the series. Sheets were published from 1827 to 1906 at four miles to the inch (1:253,440). The mosaic combines 261 editions across 121 sheet IDs. Seven full sheets and one NE quarter sheet fill gaps beneath the 253 primary editions."
-  },
-  "/czmp/25k/ncscm/": {
-    "handlertype": "pmtiles",
-    "type": "raster",
-    "category": [
-      "raster",
-      "ncscm",
-      "25k",
-      "czmp"
-    ],
-    "name": "India CZMP 1:25,000",
-    "url": "https://github.com/ramSeraph/india_topo_maps/releases/download/25k-czmp-pmtiles/CZMP-25k.pmtiles",
-    "license": "License not specified in the published source metadata. Consult the original map provider for reuse terms."
   }
 }

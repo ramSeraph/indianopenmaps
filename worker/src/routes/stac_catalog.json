@@ -126,6 +126,275 @@
     {
       "rel": "child",
       "type": "application/json",
+      "href": "./india-topo-5k-cmpdi",
+      "title": "Survey of India / CMPDI 1:5,000 coalfield sheets",
+      "geoparquet": "https://github.com/ramSeraph/india_topo_maps/releases/download/5k-cmpdi-georef/CMPDI-5k-masked.stac.parquet",
+      "geoparquet_sha256": "e0e4cb306fce58f726c9fbc242e7eff302725bec99da0870c379bb246df52aee",
+      "collection": {
+        "type": "Collection",
+        "id": "india-topo-5k-cmpdi",
+        "stac_version": "1.1.0",
+        "description": "Georeferenced topographic sheets for 12 Indian coalfields. Each cloud-optimized GeoTIFF is clipped to its CMPDI coalfield boundary and linked to the original sheet PDF.",
+        "links": [
+          {
+            "rel": "derived_from",
+            "href": "https://github.com/ramSeraph/india_topo_maps/releases/tag/5k-cmpdi-orig",
+            "title": "Source"
+          }
+        ],
+        "iomaps:datetime_description": "Publication time of the georeferenced collection. Survey dates vary by sheet.",
+        "item_count": 1430,
+        "title": "Survey of India / CMPDI 1:5,000 coalfield sheets",
+        "extent": {
+          "spatial": {
+            "bbox": [
+              [
+                78.71247325354068,
+                19.57387348219208,
+                87.3,
+                25.25740791216646
+              ]
+            ]
+          },
+          "temporal": {
+            "interval": [
+              [
+                "2026-11-26T07:53:24Z",
+                "2026-11-26T07:53:24Z"
+              ]
+            ]
+          }
+        },
+        "license": "other",
+        "assets": {
+          "index": {
+            "href": "CMPDI-5k-masked.stac.parquet",
+            "type": "application/vnd.apache.parquet",
+            "roles": [
+              "metadata"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "./india-czmp-25k",
+      "title": "India Coastal Zone Management Plan maps, 1:25,000",
+      "geoparquet": "https://github.com/ramSeraph/india_topo_maps/releases/download/25k-czmp-georef/CZMP_25k.stac.parquet",
+      "geoparquet_sha256": "f724b0c5b2e12aba302a98b3cdc57e9f33f63acb02409e2d8d966e110bcde39d",
+      "collection": {
+        "type": "Collection",
+        "id": "india-czmp-25k",
+        "stac_version": "1.1.0",
+        "description": "Coastal Zone Management Plan map sheets at 1:25,000. Each item links to a north-up EPSG:3857 Cloud Optimized GeoTIFF and its original scan. The mosaic uses approved 2011-notification maps for West Bengal. Shared state and Maharashtra district editions are clipped at their boundaries.",
+        "links": [
+          {
+            "rel": "derived_from",
+            "href": "https://czmp.ncscm.res.in/",
+            "title": "Source"
+          }
+        ],
+        "iomaps:datetime_description": "Collection revision time. Survey, approval and edition dates vary by sheet.",
+        "item_count": 1007,
+        "title": "India Coastal Zone Management Plan maps, 1:25,000",
+        "extent": {
+          "spatial": {
+            "bbox": [
+              [
+                68.125,
+                6.75,
+                94.0,
+                24.375
+              ]
+            ]
+          },
+          "temporal": {
+            "interval": [
+              [
+                "2026-11-25T19:02:41Z",
+                "2026-11-25T19:02:41Z"
+              ]
+            ]
+          }
+        },
+        "license": "other",
+        "assets": {
+          "index": {
+            "href": "CZMP_25k.stac.parquet",
+            "type": "application/vnd.apache.parquet",
+            "roles": [
+              "metadata"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "./goa-czmp-2019-4k",
+      "title": "Goa CZMP 2019 Maps 4k",
+      "geoparquet": "https://github.com/ramSeraph/india_topo_maps/releases/download/4k-goa-2019-czmp-georef/CZMP_2019_Goa_4k.stac.parquet",
+      "collection": {
+        "type": "Collection",
+        "id": "goa-czmp-2019-4k",
+        "stac_version": "1.1.0",
+        "description": "Georeferenced 1:4,000 Goa Coastal Zone Management Plan 2019 map sheets, prepared by NCESS. Item datetime is the publication date of the georeferenced release, not the survey or imagery acquisition date.",
+        "links": [
+          {
+            "rel": "derived_from",
+            "href": "https://github.com/ramSeraph/india_topo_maps/releases/tag/4k-goa-2019-czmp-orig",
+            "title": "Source"
+          }
+        ],
+        "iomaps:datetime_description": "Publication of the georeferenced release, not survey or imagery acquisition.",
+        "item_count": 254,
+        "title": "Goa CZMP 2019 Maps 4k",
+        "extent": {
+          "spatial": {
+            "bbox": [
+              [
+                73.6755252,
+                14.899788,
+                74.1292219,
+                15.8139046
+              ]
+            ]
+          },
+          "temporal": {
+            "interval": [
+              [
+                "2026-02-23T17:06:59Z",
+                "2026-02-23T17:06:59Z"
+              ]
+            ]
+          }
+        },
+        "license": "other",
+        "assets": {
+          "index": {
+            "href": "CZMP_2019_Goa_4k.stac.parquet",
+            "type": "application/vnd.apache.parquet",
+            "roles": [
+              "metadata"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "./indian-atlas-253k",
+      "title": "Indian Atlas (1827\u20131906, 1:253k) \u2014 East India Company / Survey of India",
+      "geoparquet": "https://github.com/ramSeraph/india_topo_maps/releases/download/253k-indian-atlas-georef/Indian_Atlas_253k.stac.parquet",
+      "geoparquet_sha256": "8993412eaa30549decac5d8b5c1352a8ff58e15d01e2277130ed74eee9794062",
+      "collection": {
+        "type": "Collection",
+        "id": "indian-atlas-253k",
+        "stac_version": "1.1.0",
+        "description": "The East India Company commissioned the Indian Atlas, and the Survey of India continued the series. Sheets were published from 1827 to 1906 at four miles to the inch (1:253,440). 408 selected georeferenced Indian Atlas editions. Each item links to its source scan and records its historical edition date and provenance. The Gotha full Sheet 138 includes its separately positioned continuation inset.",
+        "links": [
+          {
+            "rel": "derived_from",
+            "href": "https://github.com/ramSeraph/india_topo_maps/releases/download/253k-indian-atlas-orig/253k-indian-atlas-orig-manifest.csv",
+            "title": "Source"
+          }
+        ],
+        "iomaps:datetime_description": "Publication of the curated georeferenced collection. Historical sheet dates are recorded in source properties.",
+        "item_count": 408,
+        "title": "Indian Atlas (1827\u20131906, 1:253k) \u2014 East India Company / Survey of India",
+        "extent": {
+          "spatial": {
+            "bbox": [
+              [
+                65.9471998333212,
+                7.815079099181079,
+                98.37730964401786,
+                36.53333566222957
+              ]
+            ]
+          },
+          "temporal": {
+            "interval": [
+              [
+                "2026-12-03T22:40:00Z",
+                "2026-12-03T22:40:00Z"
+              ]
+            ]
+          }
+        },
+        "license": "other",
+        "assets": {
+          "index": {
+            "href": "Indian_Atlas_253k.stac.parquet",
+            "type": "application/vnd.apache.parquet",
+            "roles": [
+              "metadata"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
+      "href": "./cartodem-v3r1-egm2008",
+      "title": "CartoDEM v3r1 30m EGM2008 Elevation",
+      "geoparquet": "https://github.com/ramSeraph/indian_land_features/releases/download/cartodem-30m-v3r1/Bhuvan_CartoDEM_v3r1_EGM2008.stac.parquet",
+      "geoparquet_sha256": "88d0ca55ff13e132f2c695a2a100ffce36b812c34a2734e334d93a9fbf8fb4c2",
+      "collection": {
+        "type": "Collection",
+        "id": "cartodem-v3r1-egm2008",
+        "stac_version": "1.1.0",
+        "description": "543 native-resolution Float32 CartoDEM v3r1 COGs in EPSG:4326, with heights converted to EGM2008, Copernicus GLO-30 ocean masking and experimental river flattening. River elevations are estimated from corrected CartoDEM; existing lake treatment is retained. NoData is -255. River flattening has documented gradient limitations. Item datetime is the catalog indexing date, not acquisition.",
+        "links": [
+          {
+            "rel": "derived_from",
+            "href": "https://github.com/ramSeraph/indian_land_features/releases/tag/cartodem-30m-v3r1",
+            "title": "Source"
+          }
+        ],
+        "iomaps:datetime_description": "Catalog indexing date, not survey or imagery acquisition.",
+        "item_count": 543,
+        "title": "CartoDEM v3r1 30m EGM2008 Elevation",
+        "extent": {
+          "spatial": {
+            "bbox": [
+              [
+                59.9998611,
+                8.0001389,
+                97.9998611,
+                39.0001389
+              ]
+            ]
+          },
+          "temporal": {
+            "interval": [
+              [
+                "2026-11-01T20:51:32Z",
+                "2026-11-01T20:51:32Z"
+              ]
+            ]
+          }
+        },
+        "license": "other",
+        "assets": {
+          "index": {
+            "href": "Bhuvan_CartoDEM_v3r1_EGM2008.stac.parquet",
+            "type": "application/vnd.apache.parquet",
+            "roles": [
+              "metadata"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "rel": "child",
+      "type": "application/json",
       "href": "./nepal-topo-jica",
       "title": "Nepal JICA Topographic Maps",
       "geoparquet": "https://github.com/ramSeraph/nepal_survey_maps/releases/download/jica-georef/Nepal_JICA.stac.parquet",
@@ -221,59 +490,6 @@
         "assets": {
           "index": {
             "href": "Nepal_Border_1979.stac.parquet",
-            "type": "application/vnd.apache.parquet",
-            "roles": [
-              "metadata"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "rel": "child",
-      "type": "application/json",
-      "href": "./goa-czmp-2019-4k",
-      "title": "Goa CZMP 2019 Maps 4k",
-      "geoparquet": "https://github.com/ramSeraph/india_topo_maps/releases/download/4k-goa-2019-czmp-georef/CZMP_2019_Goa_4k.stac.parquet",
-      "collection": {
-        "type": "Collection",
-        "id": "goa-czmp-2019-4k",
-        "stac_version": "1.1.0",
-        "description": "Georeferenced 1:4,000 Goa Coastal Zone Management Plan 2019 map sheets, prepared by NCESS. Item datetime is the publication date of the georeferenced release, not the survey or imagery acquisition date.",
-        "links": [
-          {
-            "rel": "derived_from",
-            "href": "https://github.com/ramSeraph/india_topo_maps/releases/tag/4k-goa-2019-czmp-orig",
-            "title": "Source"
-          }
-        ],
-        "iomaps:datetime_description": "Publication of the georeferenced release, not survey or imagery acquisition.",
-        "item_count": 254,
-        "title": "Goa CZMP 2019 Maps 4k",
-        "extent": {
-          "spatial": {
-            "bbox": [
-              [
-                73.6755252,
-                14.899788,
-                74.1292219,
-                15.8139046
-              ]
-            ]
-          },
-          "temporal": {
-            "interval": [
-              [
-                "2026-02-23T17:06:59Z",
-                "2026-02-23T17:06:59Z"
-              ]
-            ]
-          }
-        },
-        "license": "other",
-        "assets": {
-          "index": {
-            "href": "CZMP_2019_Goa_4k.stac.parquet",
             "type": "application/vnd.apache.parquet",
             "roles": [
               "metadata"
@@ -382,60 +598,6 @@
         "assets": {
           "index": {
             "href": "Nepal_Survey.stac.parquet",
-            "type": "application/vnd.apache.parquet",
-            "roles": [
-              "metadata"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "rel": "child",
-      "type": "application/json",
-      "href": "./cartodem-v3r1-egm2008",
-      "title": "CartoDEM v3r1 30m EGM2008 Elevation",
-      "geoparquet": "https://github.com/ramSeraph/indian_land_features/releases/download/cartodem-30m-v3r1/Bhuvan_CartoDEM_v3r1_EGM2008.stac.parquet",
-      "geoparquet_sha256": "88d0ca55ff13e132f2c695a2a100ffce36b812c34a2734e334d93a9fbf8fb4c2",
-      "collection": {
-        "type": "Collection",
-        "id": "cartodem-v3r1-egm2008",
-        "stac_version": "1.1.0",
-        "description": "543 native-resolution Float32 CartoDEM v3r1 COGs in EPSG:4326, with heights converted to EGM2008, Copernicus GLO-30 ocean masking and experimental river flattening. River elevations are estimated from corrected CartoDEM; existing lake treatment is retained. NoData is -255. River flattening has documented gradient limitations. Item datetime is the catalog indexing date, not acquisition.",
-        "links": [
-          {
-            "rel": "derived_from",
-            "href": "https://github.com/ramSeraph/indian_land_features/releases/tag/cartodem-30m-v3r1",
-            "title": "Source"
-          }
-        ],
-        "iomaps:datetime_description": "Catalog indexing date, not survey or imagery acquisition.",
-        "item_count": 543,
-        "title": "CartoDEM v3r1 30m EGM2008 Elevation",
-        "extent": {
-          "spatial": {
-            "bbox": [
-              [
-                59.9998611,
-                8.0001389,
-                97.9998611,
-                39.0001389
-              ]
-            ]
-          },
-          "temporal": {
-            "interval": [
-              [
-                "2026-11-01T20:51:32Z",
-                "2026-11-01T20:51:32Z"
-              ]
-            ]
-          }
-        },
-        "license": "other",
-        "assets": {
-          "index": {
-            "href": "Bhuvan_CartoDEM_v3r1_EGM2008.stac.parquet",
             "type": "application/vnd.apache.parquet",
             "roles": [
               "metadata"
@@ -976,168 +1138,6 @@
         "assets": {
           "index": {
             "href": "JOG.stac.parquet",
-            "type": "application/vnd.apache.parquet",
-            "roles": [
-              "metadata"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "rel": "child",
-      "type": "application/json",
-      "href": "./indian-atlas-253k",
-      "title": "Indian Atlas (1827\u20131906, 1:253k) \u2014 East India Company / Survey of India",
-      "geoparquet": "https://github.com/ramSeraph/india_topo_maps/releases/download/253k-indian-atlas-georef/Indian_Atlas_253k.stac.parquet",
-      "geoparquet_sha256": "8993412eaa30549decac5d8b5c1352a8ff58e15d01e2277130ed74eee9794062",
-      "collection": {
-        "type": "Collection",
-        "id": "indian-atlas-253k",
-        "stac_version": "1.1.0",
-        "description": "The East India Company commissioned the Indian Atlas, and the Survey of India continued the series. Sheets were published from 1827 to 1906 at four miles to the inch (1:253,440). 408 selected georeferenced Indian Atlas editions. Each item links to its source scan and records its historical edition date and provenance. The Gotha full Sheet 138 includes its separately positioned continuation inset.",
-        "links": [
-          {
-            "rel": "derived_from",
-            "href": "https://github.com/ramSeraph/india_topo_maps/releases/download/253k-indian-atlas-orig/253k-indian-atlas-orig-manifest.csv",
-            "title": "Source"
-          }
-        ],
-        "iomaps:datetime_description": "Publication of the curated georeferenced collection. Historical sheet dates are recorded in source properties.",
-        "item_count": 408,
-        "title": "Indian Atlas (1827\u20131906, 1:253k) \u2014 East India Company / Survey of India",
-        "extent": {
-          "spatial": {
-            "bbox": [
-              [
-                65.9471998333212,
-                7.815079099181079,
-                98.37730964401786,
-                36.53333566222957
-              ]
-            ]
-          },
-          "temporal": {
-            "interval": [
-              [
-                "2026-12-03T22:40:00Z",
-                "2026-12-03T22:40:00Z"
-              ]
-            ]
-          }
-        },
-        "license": "other",
-        "assets": {
-          "index": {
-            "href": "Indian_Atlas_253k.stac.parquet",
-            "type": "application/vnd.apache.parquet",
-            "roles": [
-              "metadata"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "rel": "child",
-      "type": "application/json",
-      "href": "./india-czmp-25k",
-      "title": "India Coastal Zone Management Plan maps, 1:25,000",
-      "geoparquet": "https://github.com/ramSeraph/india_topo_maps/releases/download/25k-czmp-georef/CZMP_25k.stac.parquet",
-      "geoparquet_sha256": "f724b0c5b2e12aba302a98b3cdc57e9f33f63acb02409e2d8d966e110bcde39d",
-      "collection": {
-        "type": "Collection",
-        "id": "india-czmp-25k",
-        "stac_version": "1.1.0",
-        "description": "Coastal Zone Management Plan map sheets at 1:25,000. Each item links to a north-up EPSG:3857 Cloud Optimized GeoTIFF and its original scan. The mosaic uses approved 2011-notification maps for West Bengal. Shared state and Maharashtra district editions are clipped at their boundaries.",
-        "links": [
-          {
-            "rel": "derived_from",
-            "href": "https://czmp.ncscm.res.in/",
-            "title": "Source"
-          }
-        ],
-        "iomaps:datetime_description": "Collection revision time. Survey, approval and edition dates vary by sheet.",
-        "item_count": 1007,
-        "title": "India Coastal Zone Management Plan maps, 1:25,000",
-        "extent": {
-          "spatial": {
-            "bbox": [
-              [
-                68.125,
-                6.75,
-                94.0,
-                24.375
-              ]
-            ]
-          },
-          "temporal": {
-            "interval": [
-              [
-                "2026-11-25T19:02:41Z",
-                "2026-11-25T19:02:41Z"
-              ]
-            ]
-          }
-        },
-        "license": "other",
-        "assets": {
-          "index": {
-            "href": "CZMP_25k.stac.parquet",
-            "type": "application/vnd.apache.parquet",
-            "roles": [
-              "metadata"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "rel": "child",
-      "type": "application/json",
-      "href": "./india-topo-5k-cmpdi",
-      "title": "Survey of India / CMPDI 1:5,000 coalfield sheets",
-      "geoparquet": "https://github.com/ramSeraph/india_topo_maps/releases/download/5k-cmpdi-georef/CMPDI-5k-masked.stac.parquet",
-      "geoparquet_sha256": "e0e4cb306fce58f726c9fbc242e7eff302725bec99da0870c379bb246df52aee",
-      "collection": {
-        "type": "Collection",
-        "id": "india-topo-5k-cmpdi",
-        "stac_version": "1.1.0",
-        "description": "Georeferenced topographic sheets for 12 Indian coalfields. Each cloud-optimized GeoTIFF is clipped to its CMPDI coalfield boundary and linked to the original sheet PDF.",
-        "links": [
-          {
-            "rel": "derived_from",
-            "href": "https://github.com/ramSeraph/india_topo_maps/releases/tag/5k-cmpdi-orig",
-            "title": "Source"
-          }
-        ],
-        "iomaps:datetime_description": "Publication time of the georeferenced collection. Survey dates vary by sheet.",
-        "item_count": 1430,
-        "title": "Survey of India / CMPDI 1:5,000 coalfield sheets",
-        "extent": {
-          "spatial": {
-            "bbox": [
-              [
-                78.71247325354068,
-                19.57387348219208,
-                87.3,
-                25.25740791216646
-              ]
-            ]
-          },
-          "temporal": {
-            "interval": [
-              [
-                "2026-11-26T07:53:24Z",
-                "2026-11-26T07:53:24Z"
-              ]
-            ]
-          }
-        },
-        "license": "other",
-        "assets": {
-          "index": {
-            "href": "CMPDI-5k-masked.stac.parquet",
             "type": "application/vnd.apache.parquet",
             "roles": [
               "metadata"
