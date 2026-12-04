@@ -6537,7 +6537,7 @@
       "world",
       "american"
     ],
-    "name": "ONC Topographic Maps",
+    "name": "Operational Navigation Charts (ONC, 1:1m)",
     "url": "https://github.com/ramSeraph/american_world_topo_maps/releases/download/onc-pmtiles/ONC.mosaic.json",
     "license": "unknown"
   },
@@ -6550,7 +6550,7 @@
       "world",
       "american"
     ],
-    "name": "TPC Topographic Maps",
+    "name": "Tactical Pilotage Charts (TPC, 1:500k)",
     "url": "https://github.com/ramSeraph/american_world_topo_maps/releases/download/tpc-pmtiles/TPC.mosaic.json",
     "license": "unknown"
   },
@@ -6563,7 +6563,7 @@
       "world",
       "american"
     ],
-    "name": "JOG Topographic Maps",
+    "name": "Joint Operations Graphic (JOG, 1:250k)",
     "url": "https://github.com/ramSeraph/american_world_topo_maps/releases/download/jog-pmtiles/JOG.mosaic.json",
     "license": "unknown"
   },
@@ -7499,11 +7499,11 @@
       "soi",
       "253k"
     ],
-    "name": "Survey of India \u2013 Indian Atlas 1:253k",
+    "name": "Indian Atlas (1827\u20131906, 1:253k) \u2014 East India Company / Survey of India",
     "url": "https://github.com/ramSeraph/india_topo_maps/releases/download/253k-indian-atlas-pmtiles/Indian_Atlas_253k.mosaic.json",
-    "license": "Scans by <a href=\"https://doi.org/10.5281/zenodo.19431985\">John Brown</a> under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>.",
+    "license": "Scans from the Library of Congress, Gotha, the University of Vienna and <a href=\"https://doi.org/10.5281/zenodo.19431985\">John Brown\u2019s Zenodo collection</a>. The Zenodo scans are licensed under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. See the <a href=\"https://github.com/ramSeraph/india_topo_maps/releases/download/253k-indian-atlas-orig/253k-indian-atlas-orig-manifest.csv\">manifest</a> for individual sources.",
     "type": "raster",
-    "description": "Historical Indian Atlas mosaic of 308 editions across 121 sheet IDs. Quarter sheets overlay full sheets. Later editions take priority within each extent, with non-colour preferred for same-year ties."
+    "description": "The East India Company commissioned the Indian Atlas, and the Survey of India continued the series. Sheets were published from 1827 to 1906 at four miles to the inch (1:253,440). The mosaic combines 261 editions across 121 sheet IDs. Seven full sheets and one NE quarter sheet fill gaps beneath the 253 primary editions."
   },
   "/czmp/25k/ncscm/": {
     "handlertype": "pmtiles",

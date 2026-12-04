@@ -448,7 +448,7 @@
       "rel": "child",
       "type": "application/json",
       "href": "./world-topo-american-onc",
-      "title": "Operational Navigation Charts 1m",
+      "title": "Operational Navigation Charts (ONC, 1:1m)",
       "geoparquet": "https://github.com/ramSeraph/american_world_topo_maps/releases/download/onc-georef/ONC.stac.parquet",
       "geoparquet_sha256": "daba49915ef1b1d73fe75664f115d1b2f450fa8890974ea5a8f95e329d92806d",
       "collection": {
@@ -465,7 +465,7 @@
         ],
         "iomaps:datetime_description": "Publication of the georeferenced release, not survey or imagery acquisition.",
         "item_count": 281,
-        "title": "Operational Navigation Charts 1m",
+        "title": "Operational Navigation Charts (ONC, 1:1m)",
         "extent": {
           "spatial": {
             "bbox": [
@@ -502,7 +502,7 @@
       "rel": "child",
       "type": "application/json",
       "href": "./world-topo-american-tpc",
-      "title": "Tactical Pilotage Charts 500k",
+      "title": "Tactical Pilotage Charts (TPC, 1:500k)",
       "geoparquet": "https://github.com/ramSeraph/american_world_topo_maps/releases/download/tpc-georef/TPC.stac.parquet",
       "geoparquet_sha256": "b4ef885cf61ff7707f144a10d3a1db5a8e46b43422bf57650fbb79815612d776",
       "collection": {
@@ -519,7 +519,7 @@
         ],
         "iomaps:datetime_description": "Publication of the georeferenced release, not survey or imagery acquisition.",
         "item_count": 665,
-        "title": "Tactical Pilotage Charts 500k",
+        "title": "Tactical Pilotage Charts (TPC, 1:500k)",
         "extent": {
           "spatial": {
             "bbox": [
@@ -934,7 +934,7 @@
       "rel": "child",
       "type": "application/json",
       "href": "./world-topo-american-jog",
-      "title": "Joint Operations Graphic 1:250,000",
+      "title": "Joint Operations Graphic (JOG, 1:250k)",
       "geoparquet": "https://github.com/ramSeraph/american_world_topo_maps/releases/download/jog-georef/JOG.stac.parquet",
       "geoparquet_sha256": "43ba0667d1104d54b2db7afe364629464e39a399cdffd2208e6701bd2340865b",
       "collection": {
@@ -951,7 +951,7 @@
         ],
         "iomaps:datetime_description": "Completion of the November 2026 georeferenced release uploads, not the survey or map edition date.",
         "item_count": 4983,
-        "title": "Joint Operations Graphic 1:250,000",
+        "title": "Joint Operations Graphic (JOG, 1:250k)",
         "extent": {
           "spatial": {
             "bbox": [
@@ -988,24 +988,24 @@
       "rel": "child",
       "type": "application/json",
       "href": "./indian-atlas-253k",
-      "title": "Indian Atlas 1:253k",
+      "title": "Indian Atlas (1827\u20131906, 1:253k) \u2014 East India Company / Survey of India",
       "geoparquet": "https://github.com/ramSeraph/india_topo_maps/releases/download/253k-indian-atlas-georef/Indian_Atlas_253k.stac.parquet",
-      "geoparquet_sha256": "5087d73e86968bb78d2791b7626f38ab82ad50972abea6a5971348c3c0210e4b",
+      "geoparquet_sha256": "8993412eaa30549decac5d8b5c1352a8ff58e15d01e2277130ed74eee9794062",
       "collection": {
         "type": "Collection",
         "id": "indian-atlas-253k",
         "stac_version": "1.1.0",
-        "description": "Historical Indian Atlas sheets at 1:253k. Each georeferenced TIFF links to its source scan. The collection includes 318 current editions, the two Sheet 138 components and two comparison trials. Sheet 138 includes the inset in the full-sheet TIFF. The item date records publication of the georeferenced release. Historical edition dates appear in the source properties.",
+        "description": "The East India Company commissioned the Indian Atlas, and the Survey of India continued the series. Sheets were published from 1827 to 1906 at four miles to the inch (1:253,440). 408 selected georeferenced Indian Atlas editions. Each item links to its source scan and records its historical edition date and provenance. The Gotha full Sheet 138 includes its separately positioned continuation inset.",
         "links": [
           {
             "rel": "derived_from",
-            "href": "https://doi.org/10.5281/zenodo.19431985",
+            "href": "https://github.com/ramSeraph/india_topo_maps/releases/download/253k-indian-atlas-orig/253k-indian-atlas-orig-manifest.csv",
             "title": "Source"
           }
         ],
-        "iomaps:datetime_description": "Publication of the georeferenced release on GitHub (UTC). Historical edition dates are recorded separately where known.",
-        "item_count": 322,
-        "title": "Indian Atlas 1:253k",
+        "iomaps:datetime_description": "Publication of the curated georeferenced collection. Historical sheet dates are recorded in source properties.",
+        "item_count": 408,
+        "title": "Indian Atlas (1827\u20131906, 1:253k) \u2014 East India Company / Survey of India",
         "extent": {
           "spatial": {
             "bbox": [
@@ -1020,13 +1020,13 @@
           "temporal": {
             "interval": [
               [
-                "2026-11-24T21:03:04Z",
-                "2026-11-24T21:03:04Z"
+                "2026-12-03T22:40:00Z",
+                "2026-12-03T22:40:00Z"
               ]
             ]
           }
         },
-        "license": "CC-BY-4.0",
+        "license": "other",
         "assets": {
           "index": {
             "href": "Indian_Atlas_253k.stac.parquet",
