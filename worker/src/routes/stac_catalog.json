@@ -290,12 +290,12 @@
       "href": "./indian-atlas-253k",
       "title": "Indian Atlas (1827\u20131906, 1:253k) \u2014 East India Company / Survey of India",
       "geoparquet": "https://github.com/ramSeraph/india_topo_maps/releases/download/253k-indian-atlas-georef/Indian_Atlas_253k.stac.parquet",
-      "geoparquet_sha256": "8993412eaa30549decac5d8b5c1352a8ff58e15d01e2277130ed74eee9794062",
+      "geoparquet_sha256": "5b2b7021d6244a2842bd24d72c2490c2c9547afd04b832cba83276a322b9f9e6",
       "collection": {
         "type": "Collection",
         "id": "indian-atlas-253k",
         "stac_version": "1.1.0",
-        "description": "The East India Company commissioned the Indian Atlas, and the Survey of India continued the series. Sheets were published from 1827 to 1906 at four miles to the inch (1:253,440). 408 selected georeferenced Indian Atlas editions. Each item links to its source scan and records its historical edition date and provenance. The Gotha full Sheet 138 includes its separately positioned continuation inset.",
+        "description": "The East India Company commissioned the Indian Atlas, and the Survey of India continued the series. Sheets were published from 1827 to 1906 at four miles to the inch (1:253,440). 495 selected georeferenced Indian Atlas editions. Each item links to its source scan and records its historical edition date and provenance. The Gotha full Sheet 138 includes its separately positioned continuation inset.",
         "links": [
           {
             "rel": "derived_from",
@@ -304,7 +304,7 @@
           }
         ],
         "iomaps:datetime_description": "Publication of the curated georeferenced collection. Historical sheet dates are recorded in source properties.",
-        "item_count": 408,
+        "item_count": 495,
         "title": "Indian Atlas (1827\u20131906, 1:253k) \u2014 East India Company / Survey of India",
         "extent": {
           "spatial": {
@@ -320,8 +320,8 @@
           "temporal": {
             "interval": [
               [
-                "2026-12-03T22:40:00Z",
-                "2026-12-03T22:40:00Z"
+                "2026-12-13T00:00:00+05:30",
+                "2026-12-13T00:00:00+05:30"
               ]
             ]
           }
