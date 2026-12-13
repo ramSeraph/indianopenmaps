@@ -7527,7 +7527,7 @@
       "63k"
     ],
     "name": "Sri Lanka 1:63k Topographic Maps",
-    "url": "https://github.com/ramSeraph/srilanka_topo_maps/releases/download/63k-pmtiles/ceylon-one-inch-z14.pmtiles",
+    "url": "https://github.com/ramSeraph/srilanka_topo_maps/releases/download/63k-pmtiles/Srilanka_63k.pmtiles",
     "license": "unknown",
     "type": "raster"
   }
