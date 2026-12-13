@@ -990,7 +990,7 @@
       "href": "./world-topo-soviet-50k",
       "title": "Soviet Genshtab 50k Topographic Maps",
       "geoparquet": "https://github.com/ramSeraph/russian_world_topo_maps/releases/download/50k-gs-georef/Soviet_GS_50k.stac.parquet",
-      "geoparquet_sha256": "f24e7be2631f268c9275fc3e85d9f6a491765db9910e675274edbba5eea9c86f",
+      "geoparquet_sha256": "490bdda77b283a147632620ddf6f43184218383a6f2cc476768d037ab6fed79c",
       "collection": {
         "type": "Collection",
         "id": "world-topo-soviet-50k",
@@ -1004,7 +1004,7 @@
           }
         ],
         "iomaps:datetime_description": "Publication of the georeferenced release, not survey or imagery acquisition.",
-        "item_count": 14252,
+        "item_count": 14898,
         "title": "Soviet Genshtab 50k Topographic Maps",
         "extent": {
           "spatial": {
@@ -1021,7 +1021,7 @@
             "interval": [
               [
                 "2025-10-11T20:27:55Z",
-                "2026-11-22T23:16:44Z"
+                "2026-12-13T08:29:47Z"
               ]
             ]
           }
