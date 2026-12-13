@@ -31,7 +31,7 @@
     ],
     "name": "Survey of India / CMPDI 1:5,000 coalfield maps",
     "url": "https://github.com/ramSeraph/india_topo_maps/releases/download/5k-cmpdi-pmtiles/CMPDI-5k-masked.mosaic.json",
-    "description": "Georeferenced sheets clipped to 12 coalfield boundaries. The mosaic contains 1,430 sheets at zooms 0–18."
+    "description": "Georeferenced sheets clipped to 12 coalfield boundaries. The mosaic contains 1,430 sheets at zooms 0\u201318."
   },
   "/czmp/25k/ncscm/": {
     "handlertype": "pmtiles",
@@ -7517,5 +7517,18 @@
     "partitioned_parquet": true,
     "notes": "PARTIAL DOWNLOAD: This snapshot contains 6,261,183 of the 16,294,918 records originally reported by the source (38.4%). It is an incomplete download of CGCOG_DATABASE:villagedetails_partitioned and must not be treated as complete statewide cadastral coverage. The last successful records were saved on 5 November 2026; the run was stopped after persistent source-server failures.\n\nThe original GeoJSONL archive preserves all 6,261,183 downloaded records byte-for-byte. The map and GeoParquet are prepared from 6,261,076 records after excluding 107 records with empty or null geometry; the cleaning step applied no coordinate repairs. Source feature IDs are available as the id property in both derived formats. The projected geometry properties geom_3857 and geom_32644 are retained as geom_renamed_0 and geom_renamed_1 in GeoParquet and omitted from map tile attributes. Map tiles simplify geometry and reduce feature density where needed; use GeoParquet or the original archive for data analysis.\n\nThe <a href=\"https://github.com/ramSeraph/indian_cadastrals/releases/download/chhattisgarh/CGGIS_Chhattisgarh_Cadastrals_Partial_20261105.geojsonl.state\">download checkpoint (.state)</a> is provided separately. It corresponds to the unmodified GeoJSONL inside the archive and records offset 6,261,183 and output_bytes 17,845,015,664.",
     "promoteid": "id"
+  },
+  "/srilanka/topo/63k/": {
+    "handlertype": "pmtiles",
+    "category": [
+      "raster",
+      "topographic",
+      "sri lanka",
+      "63k"
+    ],
+    "name": "Sri Lanka 1:63k Topographic Maps",
+    "url": "https://github.com/ramSeraph/srilanka_topo_maps/releases/download/63k-pmtiles/ceylon-one-inch-z14.pmtiles",
+    "license": "unknown",
+    "type": "raster"
   }
 }
