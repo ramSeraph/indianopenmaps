@@ -772,14 +772,14 @@
       "rel": "child",
       "type": "application/json",
       "href": "./world-topo-american-ams",
-      "title": "Army Map Service Topographic Maps 250k",
+      "title": "AMS and GSGS Topographic Maps",
       "geoparquet": "https://github.com/ramSeraph/american_world_topo_maps/releases/download/ams-georef/AMS_250k.stac.parquet",
-      "geoparquet_sha256": "bd39865a1052a04a6db97cc3b9d920cfa24e2c932b356778f042402749cd8428",
+      "geoparquet_sha256": "3ea0d3cc0335596fc2da4cb832b7d46b10a84eb88adb8fd02e2576fd62daa0f8",
       "collection": {
         "type": "Collection",
         "id": "world-topo-american-ams",
         "stac_version": "1.1.0",
-        "description": "Georeferenced Army Map Service 1:250,000 maps by series and sheet. Each item links to its GeoTIFF and source scan. Independently positioned insets and multipart maps have individual items.",
+        "description": "Georeferenced Army Map Service and GSGS topographic sheets at 1:200,000, 1:250,000 and 1:253,440. Each item records the source sheet scale denominator, links to its GeoTIFF and original scan, and uses the mapped footprint. Separately georeferenced insets and multipart sheets have individual items.",
         "links": [
           {
             "rel": "derived_from",
@@ -787,17 +787,17 @@
             "title": "Source"
           }
         ],
-        "iomaps:datetime_description": "Completion of the November 2026 GeoTIFF uploads. Individual map years and editions are recorded in item source properties when known.",
-        "item_count": 3748,
-        "title": "Army Map Service Topographic Maps 250k",
+        "iomaps:datetime_description": "Derivative publication dates. Source map years and editions are recorded separately when available.",
+        "item_count": 4375,
+        "title": "AMS and GSGS Topographic Maps",
         "extent": {
           "spatial": {
             "bbox": [
               [
-                -180.0,
+                -179.99999997013543,
                 -35.000074742232364,
                 180.0,
-                72.000234346942
+                84.0012645461342
               ]
             ]
           },
@@ -805,7 +805,7 @@
             "interval": [
               [
                 "2026-11-28T12:49:21Z",
-                "2026-11-28T12:49:21Z"
+                "2026-12-14T00:00:00Z"
               ]
             ]
           }
@@ -819,6 +819,13 @@
               "metadata"
             ]
           }
+        },
+        "summaries": {
+          "scale_denominator": [
+            200000,
+            250000,
+            253440
+          ]
         }
       }
     },
