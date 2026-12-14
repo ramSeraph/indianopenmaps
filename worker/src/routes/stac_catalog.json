@@ -774,12 +774,12 @@
       "href": "./world-topo-american-ams",
       "title": "AMS and GSGS Topographic Maps",
       "geoparquet": "https://github.com/ramSeraph/american_world_topo_maps/releases/download/ams-georef/AMS_250k.stac.parquet",
-      "geoparquet_sha256": "3ea0d3cc0335596fc2da4cb832b7d46b10a84eb88adb8fd02e2576fd62daa0f8",
+      "geoparquet_sha256": "c4761bbc29ca29201cfa6ed122daaa115b9a5ee7e3c23df84e83b878ad4db297",
       "collection": {
         "type": "Collection",
         "id": "world-topo-american-ams",
         "stac_version": "1.1.0",
-        "description": "Georeferenced Army Map Service and GSGS topographic sheets at 1:200,000, 1:250,000 and 1:253,440. Each item records the source sheet scale denominator, links to its GeoTIFF and original scan, and uses the mapped footprint. Separately georeferenced insets and multipart sheets have individual items.",
+        "description": "Georeferenced Army Map Service and GSGS topographic sheets at 1:200,000, 1:250,000 and 1:253,440. Each item records the source sheet scale denominator, links to its GeoTIFF and original scan, and uses the mapped footprint. Separately georeferenced insets and multipart sheets have individual items. The STAC footprint is simplified to 0.00001 degrees for spatial searches. The release bounds.geojson contains the full cutlines.",
         "links": [
           {
             "rel": "derived_from",
