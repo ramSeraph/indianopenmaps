@@ -87,11 +87,11 @@ async function getTile(handler, c, logger) {
   });
 }
 
-async function getTileJson(handler, c, serverUrl) {
+async function getTileJson(handler, c, serverUrl, tileQuery) {
   const config = await handler.getConfig();
   const tileJsonUrl = c.req.path;
   const baseUrl = tileJsonUrl.replace(/\/tiles\.json.*$/, '');
-  config['tiles'] = [ serverUrl + baseUrl + `/{z}/{x}/{y}.${handler.tileSuffix}` ];
+  config['tiles'] = [ serverUrl + baseUrl + `/{z}/{x}/{y}.${handler.tileSuffix}${tileQuery}` ];
 
   return conditionalResponse(c.req.raw, JSON.stringify(config), {
     contentType: 'application/json; charset=utf-8', cacheControl: METADATA_CACHE_CONTROL, revalidate: handler.revalidate,
@@ -147,11 +147,13 @@ export function registerTileRoutes(app, getServerUrl, logger) {
 
   Object.keys(routes).forEach((rPrefix) => {
     const sourceUrl = routes[rPrefix].url;
+    const revision = new URL(sourceUrl).searchParams.get('rev');
+    const tileQuery = revision ? '?rev=' + encodeURIComponent(revision) : '';
 
     app.get(`${rPrefix}:z/:x/:tile{[0-9]+\\.[a-z]+}`,
       withTileErrorHandling((c) => getTile(getHandler(c, rPrefix), c, logger), sourceUrl, logger));
     app.get(`${rPrefix}tiles.json`,
-      withTileErrorHandling((c) => getTileJson(getHandler(c, rPrefix), c, getServerUrl(c)), sourceUrl, logger));
+      withTileErrorHandling((c) => getTileJson(getHandler(c, rPrefix), c, getServerUrl(c), tileQuery), sourceUrl, logger));
 
     if (routes[rPrefix].type == 'raster') {
       app.get(`${rPrefix}rasterview`, (c) => {

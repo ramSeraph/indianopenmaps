@@ -56,6 +56,21 @@ function app(enabled = true, env = {}) {
   return app;
 }
 
+test('TileJSON gives browsers a fresh tile URL for each archive revision', async t => {
+  const prefix = '/test/revision/';
+  t.after(() => { delete routes[prefix]; });
+  t.mock.method(globalThis, 'fetch', (url, options) => respond(url, options));
+  for (const revision of [null, 'first', 'next/version']) {
+    const archiveUrl = new URL('https://example.test/archive.pmtiles?other=value');
+    if (revision) archiveUrl.searchParams.set('rev', revision);
+    routes[prefix] = { handlertype: 'pmtiles', type: 'raster', url: archiveUrl.href };
+    const response = await app().request(prefix + 'tiles.json?rev=client');
+    const template = 'https://example.test/test/revision/{z}/{x}/{y}.webp';
+    const suffix = revision ? '?rev=' + encodeURIComponent(revision) : '';
+    assert.deepEqual((await response.json()).tiles, [template + suffix]);
+  }
+});
+
 test('PMTiles routes revalidate TileJSON and tile bytes after an archive replacement', async t => {
   t.mock.timers.enable({ apis: ['Date'], now: 0 });
   const server = app();
