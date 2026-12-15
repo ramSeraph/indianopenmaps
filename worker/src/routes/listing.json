@@ -7543,5 +7543,18 @@
     "name": "Army Map Service (main)",
     "url": "https://github.com/ramSeraph/american_world_topo_maps/releases/download/ams-pmtiles/AMS-main.mosaic.json",
     "license": "See individual source sheets for rights information."
+  },
+  "/world/topo/american/ams/alternate/": {
+    "handlertype": "mosaic",
+    "type": "raster",
+    "category": [
+      "raster",
+      "topographic",
+      "world",
+      "american"
+    ],
+    "name": "Army Map Service (alternate)",
+    "url": "https://github.com/ramSeraph/american_world_topo_maps/releases/download/ams-pmtiles/AMS-alternate.mosaic.json",
+    "license": "See individual source sheets for rights information."
   }
 }
