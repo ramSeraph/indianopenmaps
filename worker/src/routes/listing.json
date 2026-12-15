@@ -7530,5 +7530,18 @@
     "url": "https://github.com/ramSeraph/srilanka_topo_maps/releases/download/63k-pmtiles/Srilanka_63k.pmtiles?rev=8e04299b2600",
     "license": "unknown",
     "type": "raster"
+  },
+  "/world/topo/american/ams/main/": {
+    "handlertype": "mosaic",
+    "type": "raster",
+    "category": [
+      "raster",
+      "topographic",
+      "world",
+      "american"
+    ],
+    "name": "Army Map Service (main)",
+    "url": "https://github.com/ramSeraph/american_world_topo_maps/releases/download/ams-pmtiles/AMS-main.mosaic.json",
+    "license": "See individual source sheets for rights information."
   }
 }
