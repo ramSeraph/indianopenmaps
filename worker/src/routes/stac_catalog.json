@@ -21,7 +21,7 @@
       "href": "./india-topo-50k",
       "title": "SOI Open series maps 50k",
       "geoparquet": "https://github.com/ramSeraph/india_topo_maps/releases/download/50k-osm-georef/SOI_OSM_50k.stac.parquet",
-      "geoparquet_sha256": "a2083149ca0d531899187639d936993249b1f626dbf9c6c6a2b2a47cb373cd09",
+      "geoparquet_sha256": "42f5d3ea94947cb7fad51916f441c07f69cd36eeebcba6a92a1e120f44aecaa8",
       "collection": {
         "type": "Collection",
         "id": "india-topo-50k",
@@ -35,7 +35,7 @@
           }
         ],
         "iomaps:datetime_description": "Catalog indexing date, not survey or imagery acquisition.",
-        "item_count": 4517,
+        "item_count": 4524,
         "title": "SOI Open series maps 50k",
         "extent": {
           "spatial": {
@@ -43,7 +43,7 @@
               [
                 68.25,
                 6.75,
-                97,
+                97.0,
                 35.5
               ]
             ]
@@ -51,8 +51,8 @@
           "temporal": {
             "interval": [
               [
-                "2026-11-01T00:00:00Z",
-                "2026-11-01T00:00:00Z"
+                "2026-12-20T00:00:00Z",
+                "2026-12-20T00:00:00Z"
               ]
             ]
           }
