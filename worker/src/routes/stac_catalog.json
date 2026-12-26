@@ -21,7 +21,6 @@
       "href": "./india-topo-50k",
       "title": "SOI Open series maps 50k",
       "geoparquet": "https://github.com/ramSeraph/india_topo_maps/releases/download/50k-osm-georef/SOI_OSM_50k.stac.parquet",
-      "geoparquet_sha256": "42f5d3ea94947cb7fad51916f441c07f69cd36eeebcba6a92a1e120f44aecaa8",
       "collection": {
         "type": "Collection",
         "id": "india-topo-50k",
@@ -75,7 +74,6 @@
       "href": "./india-topo-25k-nhp",
       "title": "SOI Flood Risk Area Maps 25k",
       "geoparquet": "https://github.com/ramSeraph/india_topo_maps/releases/download/25k-nhp-georef/SOI_NHP_25k.stac.parquet",
-      "geoparquet_sha256": "305a337dae5238f12b99bfcd079de4890d1b4baadf18a27499f43759ba111c65",
       "collection": {
         "type": "Collection",
         "id": "india-topo-25k-nhp",
@@ -129,7 +127,6 @@
       "href": "./india-topo-5k-cmpdi",
       "title": "Survey of India / CMPDI 1:5,000 coalfield sheets",
       "geoparquet": "https://github.com/ramSeraph/india_topo_maps/releases/download/5k-cmpdi-georef/CMPDI-5k-masked.stac.parquet",
-      "geoparquet_sha256": "e0e4cb306fce58f726c9fbc242e7eff302725bec99da0870c379bb246df52aee",
       "collection": {
         "type": "Collection",
         "id": "india-topo-5k-cmpdi",
@@ -183,7 +180,6 @@
       "href": "./india-czmp-25k",
       "title": "India Coastal Zone Management Plan maps, 1:25,000",
       "geoparquet": "https://github.com/ramSeraph/india_topo_maps/releases/download/25k-czmp-georef/CZMP_25k.stac.parquet",
-      "geoparquet_sha256": "f724b0c5b2e12aba302a98b3cdc57e9f33f63acb02409e2d8d966e110bcde39d",
       "collection": {
         "type": "Collection",
         "id": "india-czmp-25k",
@@ -290,7 +286,6 @@
       "href": "./indian-atlas-253k",
       "title": "Indian Atlas (1827\u20131906, 1:253k) \u2014 East India Company / Survey of India",
       "geoparquet": "https://github.com/ramSeraph/india_topo_maps/releases/download/253k-indian-atlas-georef/Indian_Atlas_253k.stac.parquet",
-      "geoparquet_sha256": "5b2b7021d6244a2842bd24d72c2490c2c9547afd04b832cba83276a322b9f9e6",
       "collection": {
         "type": "Collection",
         "id": "indian-atlas-253k",
@@ -344,7 +339,6 @@
       "href": "./cartodem-v3r1-egm2008",
       "title": "CartoDEM v3r1 30m EGM2008 Elevation",
       "geoparquet": "https://github.com/ramSeraph/indian_land_features/releases/download/cartodem-30m-v3r1/Bhuvan_CartoDEM_v3r1_EGM2008.stac.parquet",
-      "geoparquet_sha256": "88d0ca55ff13e132f2c695a2a100ffce36b812c34a2734e334d93a9fbf8fb4c2",
       "collection": {
         "type": "Collection",
         "id": "cartodem-v3r1-egm2008",
@@ -504,7 +498,6 @@
       "href": "./myanmar-topo-50k",
       "title": "Myanmar Topographic Maps 50k",
       "geoparquet": "https://github.com/ramSeraph/myanmar_survey_maps/releases/download/50k-georef/Myanmar_50k.stac.parquet",
-      "geoparquet_sha256": "ef6c9845096795b0ac425392fe48f29e9df3e358f282e548a76da7a8eb17f191",
       "collection": {
         "type": "Collection",
         "id": "myanmar-topo-50k",
@@ -558,7 +551,6 @@
       "href": "./nepal-topo-survey",
       "title": "Nepal Survey Department Topographic Maps",
       "geoparquet": "https://github.com/ramSeraph/nepal_survey_maps/releases/download/survey-georef/Nepal_Survey.stac.parquet",
-      "geoparquet_sha256": "1428127673620e01db34108f67300d932f018c125825ac124c189b49401d5a59",
       "collection": {
         "type": "Collection",
         "id": "nepal-topo-survey",
@@ -612,7 +604,6 @@
       "href": "./world-topo-american-onc",
       "title": "Operational Navigation Charts (ONC, 1:1m)",
       "geoparquet": "https://github.com/ramSeraph/american_world_topo_maps/releases/download/onc-georef/ONC.stac.parquet",
-      "geoparquet_sha256": "daba49915ef1b1d73fe75664f115d1b2f450fa8890974ea5a8f95e329d92806d",
       "collection": {
         "type": "Collection",
         "id": "world-topo-american-onc",
@@ -666,7 +657,6 @@
       "href": "./world-topo-american-tpc",
       "title": "Tactical Pilotage Charts (TPC, 1:500k)",
       "geoparquet": "https://github.com/ramSeraph/american_world_topo_maps/releases/download/tpc-georef/TPC.stac.parquet",
-      "geoparquet_sha256": "b4ef885cf61ff7707f144a10d3a1db5a8e46b43422bf57650fbb79815612d776",
       "collection": {
         "type": "Collection",
         "id": "world-topo-american-tpc",
@@ -720,7 +710,6 @@
       "href": "./world-topo-soviet-1m",
       "title": "Soviet Genshtab 1m Topographic Maps",
       "geoparquet": "https://github.com/ramSeraph/russian_world_topo_maps/releases/download/1m-gs-georef/Soviet_GS_1m.stac.parquet",
-      "geoparquet_sha256": "3f5d204ee313667f62d38560389d6078746c14ab5055a4e1a6184265445dab1e",
       "collection": {
         "type": "Collection",
         "id": "world-topo-soviet-1m",
@@ -774,7 +763,6 @@
       "href": "./world-topo-american-ams",
       "title": "AMS and GSGS Topographic Maps",
       "geoparquet": "https://github.com/ramSeraph/american_world_topo_maps/releases/download/ams-georef/AMS_250k.stac.parquet",
-      "geoparquet_sha256": "c4761bbc29ca29201cfa6ed122daaa115b9a5ee7e3c23df84e83b878ad4db297",
       "collection": {
         "type": "Collection",
         "id": "world-topo-american-ams",
@@ -835,7 +823,6 @@
       "href": "./world-topo-soviet-25k",
       "title": "Soviet Genshtab 25k Topographic Maps",
       "geoparquet": "https://github.com/ramSeraph/russian_world_topo_maps/releases/download/25k-gs-georef/Soviet_GS_25k.stac.parquet",
-      "geoparquet_sha256": "05a22f1c1a4befa54fb7e9f4e05bf7be5d474f75e0cba2cb3dff2679eac7f3dc",
       "collection": {
         "type": "Collection",
         "id": "world-topo-soviet-25k",
@@ -889,7 +876,6 @@
       "href": "./world-topo-soviet-100k",
       "title": "Soviet Genshtab 100k Topographic Maps",
       "geoparquet": "https://github.com/ramSeraph/russian_world_topo_maps/releases/download/100k-gs-georef/Soviet_GS_100k.stac.parquet",
-      "geoparquet_sha256": "83c33e46e28404e2b6a2eead3989c5115f81559b7baf58738b6dbbfef7692a58",
       "collection": {
         "type": "Collection",
         "id": "world-topo-soviet-100k",
@@ -943,7 +929,6 @@
       "href": "./world-topo-soviet-200k",
       "title": "Soviet Genshtab 200k Topographic Maps",
       "geoparquet": "https://github.com/ramSeraph/russian_world_topo_maps/releases/download/200k-gs-georef/Soviet_GS_200k.stac.parquet",
-      "geoparquet_sha256": "11507445e435560844da0e0d6e329f72617d14530731c4401dffc73cb6edd978",
       "collection": {
         "type": "Collection",
         "id": "world-topo-soviet-200k",
@@ -997,7 +982,6 @@
       "href": "./world-topo-soviet-50k",
       "title": "Soviet Genshtab 50k Topographic Maps",
       "geoparquet": "https://github.com/ramSeraph/russian_world_topo_maps/releases/download/50k-gs-georef/Soviet_GS_50k.stac.parquet",
-      "geoparquet_sha256": "490bdda77b283a147632620ddf6f43184218383a6f2cc476768d037ab6fed79c",
       "collection": {
         "type": "Collection",
         "id": "world-topo-soviet-50k",
@@ -1051,7 +1035,6 @@
       "href": "./world-topo-soviet-500k",
       "title": "Soviet Genshtab 500k Topographic Maps",
       "geoparquet": "https://github.com/ramSeraph/russian_world_topo_maps/releases/download/500k-gs-georef/Soviet_GS_500k.stac.parquet",
-      "geoparquet_sha256": "27882fea6b00c1c3c0f9b9f2dd0b06e82202284b5acd7d31b7be5d0befe4f63a",
       "collection": {
         "type": "Collection",
         "id": "world-topo-soviet-500k",
@@ -1105,7 +1088,6 @@
       "href": "./world-topo-american-jog",
       "title": "Joint Operations Graphic (JOG, 1:250k)",
       "geoparquet": "https://github.com/ramSeraph/american_world_topo_maps/releases/download/jog-georef/JOG.stac.parquet",
-      "geoparquet_sha256": "43ba0667d1104d54b2db7afe364629464e39a399cdffd2208e6701bd2340865b",
       "collection": {
         "type": "Collection",
         "id": "world-topo-american-jog",

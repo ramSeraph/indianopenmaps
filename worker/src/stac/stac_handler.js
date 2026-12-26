@@ -49,7 +49,6 @@ class STACHandler {
     this.refreshMs = refreshMs;
     this.collections = new Map();
     this.itemsCache = new Map();
-    this.indexRevisions = new Map();
     this.parquet = new STACParquet(logger, { refreshMs });
   }
 
@@ -57,7 +56,6 @@ class STACHandler {
     for (const entry of this.catalog.links || []) if (entry.rel === 'child' && entry.geoparquet) {
       const id = entry.collection?.id || entry.href.replace(/^\.\//, '').replace(/\/$/, '');
       this.collections.set(id, { id, title: entry.title || id, geoparquetUrl: entry.geoparquet, metadata: entry.collection });
-      this.indexRevisions.set(entry.geoparquet, entry.geoparquet_sha256);
     }
   }
 
@@ -151,7 +149,7 @@ class STACHandler {
       if (!info) continue;
       const count = info.metadata?.item_count;
       if (unfiltered && Number.isSafeInteger(count) && count >= 0) {
-        // The publisher verifies these counts against immutable index URLs.
+        // The publisher verifies these counts against the prepared indexes.
         // Pagination need not decode collections outside the requested page.
         if (query.offset < numberMatched + count && features.length < query.limit) {
           const start = Math.max(0, query.offset - numberMatched);
@@ -211,7 +209,7 @@ class STACHandler {
 
   async readGeoparquet(url, options) {
     try {
-      const items = (await this.parquet.read(url, { ...options, revision: this.indexRevisions.get(url) })).map(rowToItem);
+      const items = (await this.parquet.read(url, options)).map(rowToItem);
       if (new Set(items.map(i => i.id)).size !== items.length) throw new Error('Duplicate STAC item IDs');
       return items;
     } catch (error) {

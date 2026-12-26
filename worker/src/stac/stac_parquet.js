@@ -34,10 +34,9 @@ export class STACParquet {
   }
 
   async open(url, state) {
-    const cacheUrl = state.cacheUrl;
-    let cached = this.metadataCache.get(cacheUrl);
+    let cached = this.metadataCache.get(url);
     if (cached && this.refreshMs > 0 && Date.now() - cached.created >= this.refreshMs) {
-      this.metadataCache.delete(cacheUrl); cached = undefined;
+      this.metadataCache.delete(url); cached = undefined;
     }
     let byteLength = cached?.byteLength;
     let etag = cached?.etag;
@@ -48,27 +47,30 @@ export class STACParquet {
       etag = strongEtag(response.headers);
       if (!Number.isSafeInteger(byteLength) || byteLength < 8 || byteLength > MAX_INDEX_BYTES) throw new Error('Invalid index length');
     }
-    let edge;
-    try { edge = await globalThis.caches?.open('stac-ranges-v1'); }
-    catch (error) { this.logger.error(`STAC range cache unavailable: ${error.message}`); }
-    state.edge = edge;
-    const reader = this.rangeCache.forRequest();
-    // Public URLs stay stable; the catalog content hash separates cached revisions.
-    const source = { url: new URL(cacheUrl) };
-    if (etag) source.url.searchParams.set('iomaps-stac-etag', etag);
-    state.rangeUrl = source.url.href;
+    // Indexes can change in place. Only a strong ETag identifies reusable ranges.
+    const reader = this.rangeCache.forRequest({ shared: !!etag });
+    const source = { url: new URL(url) };
+    if (etag) {
+      source.url.searchParams.set('iomaps-stac-etag', etag);
+      state.rangeUrl = source.url.href;
+      try { state.edge = await globalThis.caches?.open('stac-ranges-v1'); }
+      catch (error) { this.logger.error(`STAC range cache unavailable: ${error.message}`); }
+    }
     const file = { byteLength, slice: async (start, end = byteLength) => {
       if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 0 || end <= start || end > byteLength || end - start > MAX_RANGE_BYTES) {
         throw new Error('Invalid or oversized index byte range');
       }
       const bytes = await reader.fetch({ source, offset: start, length: end - start }, async () => {
-        const key = new URL(source.url);
-        key.searchParams.set('iomaps-stac-range', `${start}-${end}`);
-        state.keys.add(key.href);
-        let hit;
-        try { hit = await edge?.match(key.href); }
-        catch (error) { this.logger.error(`STAC range cache read failed: ${error.message}`); }
-        if (hit) return readBytes(hit, end - start);
+        let key;
+        if (state.edge) {
+          key = new URL(source.url);
+          key.searchParams.set('iomaps-stac-range', `${start}-${end}`);
+          state.keys.add(key.href);
+          let hit;
+          try { hit = await state.edge.match(key.href); }
+          catch (error) { this.logger.error(`STAC range cache read failed: ${error.message}`); }
+          if (hit) return readBytes(hit, end - start);
+        }
         const response = await fetchWithRetry(url, { headers: { Range: `bytes=${start}-${end - 1}` } });
         const contentRange = response.headers.get('content-range');
         if (response.status !== 206 || contentRange !== `bytes ${start}-${end - 1}/${byteLength}`) {
@@ -81,7 +83,7 @@ export class STACParquet {
         }
         const result = await readBytes(response, end - start);
         // Write to the edge cache only after Parquet decoding succeeds.
-        if (edge) state.downloads.set(key.href, result);
+        if (key) state.downloads.set(key.href, result);
         return result;
       });
       return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
@@ -96,19 +98,17 @@ export class STACParquet {
           const oldest = this.metadataCache.keys().next().value;
           total -= this.metadataCache.get(oldest).bytes; this.metadataCache.delete(oldest);
         }
-        this.metadataCache.set(cacheUrl, { metadata, byteLength, etag, bytes, created: Date.now() });
+        this.metadataCache.set(url, { metadata, byteLength, etag, bytes, created: Date.now() });
       }
     } else {
-      this.metadataCache.delete(cacheUrl); this.metadataCache.set(cacheUrl, cached);
+      this.metadataCache.delete(url); this.metadataCache.set(url, cached);
     }
     return { file, metadata };
   }
 
-  async read(url, { searchOnly = false, rowStart, rowEnd, positions, revision } = {}) {
+  async read(url, { searchOnly = false, rowStart, rowEnd, positions } = {}) {
     if (positions?.length === 0) return [];
-    const cacheUrl = new URL(url);
-    if (revision) cacheUrl.searchParams.set('iomaps-stac-revision', revision);
-    const state = { keys: new Set(), downloads: new Map(), cacheUrl: cacheUrl.href };
+    const state = { keys: new Set(), downloads: new Map() };
     try {
       const { file, metadata } = await this.open(url, state);
       const names = parquetSchema(metadata).children.map(c => c.element.name);
@@ -137,8 +137,8 @@ export class STACParquet {
       }
       return rows;
     } catch (error) {
-      this.metadataCache.delete(state.cacheUrl);
-      this.rangeCache.invalidate(state.rangeUrl || state.cacheUrl);
+      this.metadataCache.delete(url);
+      if (state.rangeUrl) this.rangeCache.invalidate(state.rangeUrl);
       for (const key of state.keys) {
         try { await state.edge?.delete(key); }
         catch (cacheError) { this.logger.error(`STAC range cache invalidation failed: ${cacheError.message}`); }

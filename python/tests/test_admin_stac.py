@@ -177,6 +177,7 @@ def test_stac_publication_uses_shared_receipts_and_only_commits_catalog(
     )
     (git_checkout / "unrelated.txt").write_text("uncommitted edit\n")
     plan = make_plan(prepared_index)
+    assert "geoparquet_sha256" not in next(iter(plan["route_entry"].values()))
     receipt = tmp_path / "receipt.json"
     admin_publish.publish_plan(plan, api, git_checkout, receipt, verify=False)
     assert json.loads(path.read_text()) == merge_catalog(existing, plan)
@@ -187,6 +188,16 @@ def test_stac_publication_uses_shared_receipts_and_only_commits_catalog(
     assert release.upload_asset.call_count == 2, "resume verifies existing assets"
     assert len(json.loads(path.read_text())["links"]) == 2
     assert release.body.count("### STAC: Maps") == 1
+
+
+def test_legacy_preview_does_not_restore_catalog_checksum(prepared_index):
+    plan = make_plan(prepared_index)
+    entry = next(iter(plan["route_entry"].values()))
+    entry["geoparquet_sha256"] = "0" * 64
+    admin_publish.validate_plan(plan)
+    catalog = merge_catalog({"links": [entry]}, plan)
+    assert "geoparquet_sha256" not in catalog["links"][0]
+    assert "geoparquet_sha256" in entry  # Preserve the saved plan's receipt fingerprint.
 
 
 def test_stac_plan_rejects_changed_assets_and_invalid_notes(prepared_index):
@@ -211,7 +222,7 @@ def test_stac_replacement_checks_old_hash_and_resumes_after_delete(prepared_inde
     plan = make_plan(options, replacements=[(a["name"], a["sha256"]) for a in old["uploads"]])
     entry = next(iter(plan["route_entry"].values()))
     assert entry["geoparquet"] == next(iter(old["route_entry"].values()))["geoparquet"]
-    assert entry["geoparquet_sha256"] == plan["uploads"][0]["sha256"]
+    assert "geoparquet_sha256" not in entry
     receipt = tmp_path / "replacement.json"
     uploader = release.upload_asset.side_effect
     if interrupt:

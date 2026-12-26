@@ -14,13 +14,13 @@ function mockCaches(t, value) {
   t.after(() => { globalThis.caches = previous; });
 }
 
-function upstream(t, override) {
+function upstream(t, override, validators = { ETag: '"v1"' }) {
   const ranges = [];
   t.mock.method(globalThis, 'fetch', async (_, options) => {
-    if (options.method === 'HEAD') return new Response(null, { headers: { 'Content-Length': String(bytes.length) } });
+    if (options.method === 'HEAD') return new Response(null, { headers: { ...validators, 'Content-Length': String(bytes.length) } });
     const [, start, end] = options.headers.Range.match(/^bytes=(\d+)-(\d+)$/).map(Number);
     ranges.push([start, end + 1]);
-    const headers = { 'Content-Range': `bytes ${start}-${end}/${bytes.length}` };
+    const headers = { ...validators, 'Content-Range': `bytes ${start}-${end}/${bytes.length}` };
     return override?.(start, end, headers) || new Response(bytes.subarray(start, end + 1), { status: 206, headers });
   });
   return ranges;
@@ -97,19 +97,41 @@ test('unavailable edge cache leaves direct range reads usable', async t => {
   assert.equal((await new STACParquet(logger, { rangeCache: new RangeCache() }).read(url, { rowStart: 191, rowEnd: 192 }))[0].id, 'sheet-191');
 });
 
-test('in-place revisions keep the upstream URL stable and isolate every cache', async t => {
+test('a new ETag after refresh isolates cached ranges at the same index URL', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: 0 });
   edgeCache(t);
-  const ranges = upstream(t);
-  const reader = new STACParquet(logger, { rangeCache: new RangeCache() });
-  const options = { rowStart: 0, rowEnd: 1, revision: 'old-hash' };
+  const validators = { ETag: '"v1"' };
+  const ranges = upstream(t, undefined, validators);
+  const reader = new STACParquet(logger, { rangeCache: new RangeCache(), refreshMs: 1000 });
+  const options = { rowStart: 0, rowEnd: 1 };
   const first = await reader.read(url, options);
   const count = ranges.length;
+  t.mock.timers.tick(1000);
   assert.deepEqual(await reader.read(url, options), first);
   assert.equal(ranges.length, count);
-  assert.deepEqual(await reader.read(url, { ...options, revision: 'new-hash' }), first);
-  assert.ok(ranges.length > count);
+  validators.ETag = '"v2"';
+  t.mock.timers.tick(1000);
+  assert.deepEqual(await reader.read(url, options), first);
+  assert.equal(ranges.length, count * 2);
   assert.ok(globalThis.fetch.mock.calls.every(call => call.arguments[0] === url));
 });
+
+for (const validators of [{}, { ETag: 'W/"v1"' }]) {
+  test(`indexes with ${validators.ETag || 'no ETag'} load without sharing byte ranges`, async t => {
+    const entries = edgeCache(t);
+    const ranges = upstream(t, undefined, validators);
+    const rangeCache = new RangeCache();
+    const reader = new STACParquet(logger, { rangeCache });
+    const options = { rowStart: 0, rowEnd: 1 };
+    const first = await reader.read(url, options);
+    assert.equal(first[0].id, 'sheet-000');
+    const count = ranges.length;
+    assert.deepEqual(await reader.read(url, options), first);
+    assert.ok(ranges.length > count);
+    assert.equal(rangeCache.byteLength, 0);
+    assert.equal(entries.size, 0);
+  });
+}
 
 test('an asset changing between HEAD and a range cannot mix revisions', async t => {
   const entries = edgeCache(t);

@@ -437,9 +437,9 @@ verifies the new hashes. GitHub replacement requires deletion followed by upload
 so there can be a brief unavailable interval; retry the same plan/receipt after
 an interruption. No versioned release assets are created.
 
-The catalog records the new index hash to separate Worker caches while preserving
-public URLs. Cached Python clients fetch the replacement with `--refresh`; no
-client release is required. `--phase assets` / `--phase routes` and receipt
+The STAC catalog stores a stable index URL without a checksum. The Worker checks
+the upstream ETag when it refreshes index metadata. Cached Python clients fetch
+the replacement with `--refresh`. `--phase assets` / `--phase routes` and receipt
 resumption work as for vector releases. License text must be supplied explicitly;
 STAC `other` does not imply permission to reuse the source maps.
 

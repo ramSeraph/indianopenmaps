@@ -105,7 +105,8 @@ within stable dataset boundaries, and a recorded unpushed route commit can be
 retried. Differing assets are not overwritten by default. For an authorized STAC
 index update, retain its existing filename and use `--replace-asset NAME OLD_SHA256`
 in the saved preview for the index and sidecar. The publisher checks the old hash,
-replaces the file, verifies the new hash, and updates the catalog cache revision.
+replaces the file and verifies the new hash. Keep those hashes in the publication
+plan and receipt. The STAC catalog needs only the index URL for the Worker to read it.
 Do not accumulate versioned STAC assets for routine index updates. An incomplete remote asset or
 conflicting local work needs inspection. If intentionally changing a reviewed
 plan after an attempt, review it again and use a new `--receipt` path.

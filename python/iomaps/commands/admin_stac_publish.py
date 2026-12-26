@@ -11,7 +11,9 @@ STAC_FILE = "worker/src/routes/stac_catalog.json"
 
 
 def merge_catalog(catalog, plan):
-    entry = next(iter(plan["route_entry"].values()))
+    entry = next(iter(plan["route_entry"].values())).copy()
+    # Resuming an older preview must not reintroduce the retired catalog field.
+    entry.pop("geoparquet_sha256", None)
     collection_id = entry["collection"]["id"]
     links = list(catalog["links"])
     matches = [
@@ -45,8 +47,6 @@ def validate_entry(plan, names, prefix):
     if entry["rel"] != "child" or entry["geoparquet"] not in {prefix + n for n in names if n.endswith(".parquet")}:
         raise ValueError("STAC index must reference a planned Parquet asset")
     index = next(a for a in plan["uploads"] if prefix + a["name"] == entry["geoparquet"])
-    if "geoparquet_sha256" in entry and entry["geoparquet_sha256"] != index["sha256"]:
-        raise ValueError("STAC cache revision must match the index SHA-256")
     for asset in plan["uploads"]:
         if "replaces_sha256" in asset and asset["name"] not in (
             index["name"],
@@ -95,7 +95,6 @@ def build_stac_plan(
         "href": f"./{collection_id}",
         "title": collection["title"],
         "geoparquet": prefix + index.name,
-        "geoparquet_sha256": uploads[0]["sha256"],
         "collection": collection,
     }
     bbox = rows[0]["bbox"]

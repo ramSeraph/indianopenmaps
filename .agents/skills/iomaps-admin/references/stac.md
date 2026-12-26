@@ -117,8 +117,10 @@ Use the verified current hash from the previous receipt or GitHub asset digest.
 The saved plan records old and new hashes; the publisher refuses unexpected
 contents, deletes/uploads the named asset and verifies the replacement. There
 can be a brief unavailable interval. Retry the same plan/receipt after an
-interruption. Do not create versioned assets for routine index updates. The
-catalog carries a new hash for Worker cache isolation; public URLs stay stable. Phase/resume rules are the same as other dataset releases.
+interruption. Do not create versioned assets for routine index updates. Keep
+the index URL stable in the catalog and omit the checksum. The Worker uses
+upstream ETags for range caching. Phase/resume rules are the same as other
+dataset releases.
 
 Check the receipt for `published and verified live`, including counts, sample
 and late item IDs, bbox search and release asset URLs. Preparation alone is not
