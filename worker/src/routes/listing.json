@@ -67,11 +67,11 @@
       "soi",
       "253k"
     ],
-    "name": "Indian Atlas (1827\u20131906, 1:253k) \u2014 East India Company / Survey of India",
+    "name": "Indian Atlas (1827\u20131924, 1:253k) \u2014 East India Company / Survey of India",
     "url": "https://github.com/ramSeraph/india_topo_maps/releases/download/253k-indian-atlas-pmtiles/Indian_Atlas_253k.mosaic.json",
-    "license": "Scans from the Library of Congress, Gotha, the University of Vienna and <a href=\"https://doi.org/10.5281/zenodo.19431985\">John Brown\u2019s Zenodo collection</a>. The Zenodo scans are licensed under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. See the <a href=\"https://github.com/ramSeraph/india_topo_maps/releases/download/253k-indian-atlas-orig/253k-indian-atlas-orig-manifest.csv\">manifest</a> for individual sources.",
+    "license": "Scans from the National Archives of India, the Nationaal Archief, the Library of Congress, the University of Vienna, Gotha, the David Rumsey Map Collection and <a href=\"https://doi.org/10.5281/zenodo.19431985\">John Brown\u2019s Zenodo collection</a>. The Zenodo scans are licensed under <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>. See the <a href=\"https://github.com/ramSeraph/india_topo_maps/releases/download/253k-indian-atlas-orig/253k-indian-atlas-orig-manifest.csv\">manifest</a> for individual sources.",
     "type": "raster",
-    "description": "The East India Company commissioned the Indian Atlas, and the Survey of India continued the series. Sheets were published from 1827 to 1906 at four miles to the inch (1:253,440). The mosaic combines 261 editions across 121 sheet IDs. Seven full sheets and one NE quarter sheet fill gaps beneath the 253 primary editions."
+    "description": "The East India Company commissioned the Indian Atlas and the Survey of India continued it at four miles to the inch (1:253,440). Dates include additions through 1924. The mosaic combines 308 editions across 124 sheet IDs. Beneath the 283 primary editions, 23 full sheets and two quarters (008 NE and 066 NW) fill gaps in coverage."
   },
   "/dem/terrain-rgb/cartodem-v3r1/bhuvan/": {
     "handlertype": "mosaic",
