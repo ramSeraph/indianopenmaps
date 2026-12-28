@@ -284,13 +284,13 @@
       "rel": "child",
       "type": "application/json",
       "href": "./indian-atlas-253k",
-      "title": "Indian Atlas (1827\u20131906, 1:253k) \u2014 East India Company / Survey of India",
+      "title": "Indian Atlas (1827\u20131924, 1:253k) \u2014 East India Company / Survey of India",
       "geoparquet": "https://github.com/ramSeraph/india_topo_maps/releases/download/253k-indian-atlas-georef/Indian_Atlas_253k.stac.parquet",
       "collection": {
         "type": "Collection",
         "id": "indian-atlas-253k",
         "stac_version": "1.1.0",
-        "description": "The East India Company commissioned the Indian Atlas, and the Survey of India continued the series. Sheets were published from 1827 to 1906 at four miles to the inch (1:253,440). 495 selected georeferenced Indian Atlas editions. Each item links to its source scan and records its historical edition date and provenance. The Gotha full Sheet 138 includes its separately positioned continuation inset.",
+        "description": "The East India Company commissioned the Indian Atlas and the Survey of India continued it at four miles to the inch (1:253,440). These 998 selected editions include full sheets and quarters. Dates include additions through 1924 where recorded. Each item links to its scan and georeferenced COG. The full Dutch Sheet 138 includes its separately positioned continuation inset.",
         "links": [
           {
             "rel": "derived_from",
@@ -299,24 +299,24 @@
           }
         ],
         "iomaps:datetime_description": "Publication of the curated georeferenced collection. Historical sheet dates are recorded in source properties.",
-        "item_count": 495,
-        "title": "Indian Atlas (1827\u20131906, 1:253k) \u2014 East India Company / Survey of India",
+        "item_count": 998,
+        "title": "Indian Atlas (1827\u20131924, 1:253k) \u2014 East India Company / Survey of India",
         "extent": {
           "spatial": {
             "bbox": [
               [
-                65.9471998333212,
-                7.815079099181079,
-                98.37730964401786,
-                36.53333566222957
+                65.94712164,
+                7.81458228,
+                98.36821856,
+                36.53219603
               ]
             ]
           },
           "temporal": {
             "interval": [
               [
-                "2026-12-13T00:00:00+05:30",
-                "2026-12-13T00:00:00+05:30"
+                "2026-12-28T23:53:21+05:30",
+                "2026-12-28T23:53:21+05:30"
               ]
             ]
           }
